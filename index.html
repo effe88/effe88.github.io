@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>ClearDesk Tools | Offline-First Accounting &amp; Reconciliation Utilities</title>
+  <meta name="description" content="Independent publisher of browser-local accounting, commercial real estate CAM reconciliation, and payroll compliance utilities. Strictly offline under CSP connect-src 'none' with zero cloud uploads." />
+  <link rel="canonical" href="https://effe88.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ClearDesk Tools | Offline-First Accounting &amp; Reconciliation Utilities" />
+  <meta property="og:description" content="Browser-local financial utilities that run strictly in RAM under CSP connect-src 'none'. Verify zero outbound bytes in DevTools before dropping any file." />
+  <meta property="og:url" content="https://effe88.github.io/" />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/jost_2.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f4f2;
+      --ink: #111111;
+      --muted: #525252;
+      --accent: #0c7866;
+      --accent-ink: #ffffff;
+      --line: #d6d6d2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    header {
+      padding: 28px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 72px 0 56px;
+    }
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+    .lead {
+      margin: 0 0 36px;
+      max-width: 62ch;
+      font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+      color: var(--muted);
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .fact-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .fact-lbl {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    section {
+      padding: 64px 0;
+    }
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+    .tool-list {
+      display: grid;
+      gap: 28px;
+    }
+    .tool {
+      background: var(--surface);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .tool h3 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    .tool p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    .tool-meta {
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .btn:hover { background: #075246; }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .proof-box {
+      background: #ffffff;
+      padding: 22px;
+    }
+    .proof-box strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+    .proof-box ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .proof-box li { margin-bottom: 6px; }
+    .manifesto {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 64px 0;
+    }
+    .manifesto h2 { color: #ffffff; }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+    .manifesto h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #ffffff;
+    }
+    .manifesto p {
+      margin: 0;
+      color: #cfcfcf;
+      font-size: 17px;
+    }
+    footer {
+      padding: 48px 0 64px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--accent); }
+    @media (max-width: 820px) {
+      .tool { grid-template-columns: 1fr; padding: 24px; }
+      .hero { padding: 48px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://effe88.github.io/">ClearDesk Tools</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tools">Offline Tools</a>
+        <a href="#verification">Zero-Upload Proof</a>
+        <a href="https://github.com/effe88" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:pureporestudio@gmail.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Financial Utilities That Never Leave Your Browser</h1>
+        <p class="lead">ClearDesk Tools builds single-purpose, one-time-purchase spreadsheet and reconciliation engines for small businesses, bookkeepers, commercial landlords, and contractors. Every tool runs strictly in local browser memory with zero cloud uploads, zero OAuth store tokens, and zero recurring subscriptions.</p>
+        <div class="facts">
+          <div>
+            <div class="fact-val">0 Bytes Out</div>
+            <div class="fact-lbl">Enforced by Content-Security-Policy connect-src none</div>
+          </div>
+          <div>
+            <div class="fact-val">0 Permissions</div>
+            <div class="fact-lbl">Chrome extensions request zero host or API permissions</div>
+          </div>
+          <div>
+            <div class="fact-val">Integer Cents</div>
+            <div class="fact-lbl">Zero floating-point rounding drift in every journal &amp; Excel sheet</div>
+          </div>
+          <div>
+            <div class="fact-val">One-Time Pass</div>
+            <div class="fact-lbl">Processed externally by Polar.sh; try full math free first</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap">
+        <h2>Live Offline Utilities</h2>
+        <div class="tool-list">
+
+          <article class="tool">
+            <div>
+              <h3>PayoutZero</h3>
+              <p>Convert raw Etsy, Shopify Payments, Amazon Seller Central (v2 settlement), and Stripe payout CSVs into cent-balanced QuickBooks Online and Xero journal CSVs plus a native 3-tab 1099-K Tax P&amp;L Excel workbook.</p>
+              <div class="tool-meta"><strong>Pricing:</strong> 1 period free &middot; Pro 2026 Tax Pass $19 once &middot; Bookkeeper Multi-Client $59 once (replaces $348&ndash;$1,188/yr cloud connectors).</div>
+              <div class="actions">
+                <a class="btn" href="https://effe88.github.io/payoutzero/">Open PayoutZero</a>
+                <a class="btn btn-outline" href="https://effe88.github.io/payoutzero/guides/2026-1099k-fee-overpayment-benchmark.html">1099-K Fee Benchmark</a>
+                <a class="btn btn-outline" href="https://effe88.github.io/payoutzero/privacy.html">Privacy</a>
+              </div>
+            </div>
+            <div class="proof-box">
+              <strong>Verifiable Technical Specs</strong>
+              <ul>
+                <li>7-column QBO CSV &amp; signed Xero manual journal output ($0.00 exact balance)</li>
+                <li>Skips Amazon 7-line settlement preambles automatically</li>
+                <li>Reproducible benchmark CSVs included for DevTools audit</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool">
+            <div>
+              <h3>CAMTrueUp</h3>
+              <p>Commercial real estate NNN / Common Area Maintenance reconciliation and tenant overcharge audit workbench. Parse QuickBooks Online P&amp;L by Class, AppFolio, Buildium, and Xero GL CSVs into 62-formula 4-tab Excel workbooks and printable tenant statements.</p>
+              <div class="tool-meta"><strong>Pricing:</strong> Full interactive audit free &middot; Tenant Single-Audit Pass $49 once &middot; Landlord Building Pass $79 once (replaces $99&ndash;$299/mo CRE SaaS).</div>
+              <div class="actions">
+                <a class="btn" href="https://effe88.github.io/camtrueup/">Open CAMTrueUp</a>
+                <a class="btn btn-outline" href="https://effe88.github.io/camtrueup/guides/cre-cam-overcharge-benchmark-study.html">CRE Audit Benchmark</a>
+                <a class="btn btn-outline" href="https://effe88.github.io/camtrueup/privacy.html">Privacy</a>
+              </div>
+            </div>
+            <div class="proof-box">
+              <strong>Verifiable Technical Specs</strong>
+              <ul>
+                <li>Flags QBO &ldquo;Not Specified&rdquo; leakage &amp; non-recoverable CapEx traps</li>
+                <li>95% variable-only gross-up + Simple/Cumulative/Compounding cap math</li>
+                <li>Catches Leased-Only Denominator Traps &amp; fixed-tax gross-up overcharges</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tool">
+            <div>
+              <h3>WagePacket347</h3>
+              <p>Offline Revised January 2025 DOL Form WH-347 (OMB 1235-0008) certified payroll calculator and 29 CFR 5.23 Davis-Bacon fringe annualizer for Gusto, QuickBooks Online, and ADP payroll exports.</p>
+              <div class="tool-meta"><strong>Status:</strong> Free offline compliance preview &amp; shortfall auditor live now (B2B checkout onboarding in progress).</div>
+              <div class="actions">
+                <a class="btn" href="https://effe88.github.io/wagepacket347/">Open WagePacket347</a>
+                <a class="btn btn-outline" href="https://effe88.github.io/wagepacket347/guides/davis-bacon-fringe-annualization-calculator.html">29 CFR 5.23 Formula Guide</a>
+                <a class="btn btn-outline" href="https://effe88.github.io/wagepacket347/privacy.html">Privacy</a>
+              </div>
+            </div>
+            <div class="proof-box">
+              <strong>Verifiable Technical Specs</strong>
+              <ul>
+                <li>2,080-hour annualization &amp; 1.5&times; base-rate overtime excluding fringe</li>
+                <li>Automated dollar-exact shortfall detection before Friday GC submission</li>
+                <li>Zero employee SSN or wage data ever leaves local browser RAM</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="verification">
+      <div class="wrap">
+        <h2>How To Audit Our Zero-Upload Claim In 15 Seconds</h2>
+        <div class="manifesto-grid">
+          <div>
+            <h3>1. Open Browser DevTools</h3>
+            <p>Load any ClearDesk Tools web app or Chrome extension, press F12, switch to the Network tab, and clear existing static asset requests.</p>
+          </div>
+          <div>
+            <h3>2. Drop Real Financial CSVs</h3>
+            <p>Drop a QuickBooks P&amp;L, Etsy Monthly Statement, or payroll CSV—or even disconnect Wi-Fi completely—and run a full reconciliation.</p>
+          </div>
+          <div>
+            <h3>3. Confirm Zero Outbound Bytes</h3>
+            <p>Every workspace enforces Content-Security-Policy connect-src none. The browser itself blocks outbound XHR, fetch, and beacon calls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <div>ClearDesk Tools &middot; Independent Offline Financial Software &middot; Accounting utilities, not legal or CPA attestation advice.</div>
+      <div>Support: <a href="mailto:pureporestudio@gmail.com">pureporestudio@gmail.com</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://effe88.github.io/sitemap_index.xml
+Sitemap: https://effe88.github.io/payoutzero/sitemap.xml
+Sitemap: https://effe88.github.io/camtrueup/sitemap.xml
+Sitemap: https://effe88.github.io/wagepacket347/sitemap.xml
