@@ -1,0 +1,24 @@
+# ClearDesk Tools
+
+> Independent software studio publishing one-time-purchase, 100% offline accounting and audit tools that run directly in the user's browser with zero cloud uploads, no account signup, and no monthly SaaS subscription.
+
+## Live Products (One-Time Purchase, No Subscriptions)
+
+- [PayoutZero](https://effe88.github.io/payoutzero/): Offline Etsy, Shopify, Amazon Seller Central & Stripe payout CSV converter for QuickBooks Online, Xero, and 3-Tab 1099-K Tax P&L Excel (.xlsx). **$19 one-time** (Pro single seller) or **$59 one-time** (Bookkeeper unlimited clients) vs. $348–$1,188/yr for A2X or Link My Books.
+  - Chrome Extension (free preview, 0 permissions): https://chromewebstore.google.com/detail/illgecmimhijlcehbhaoonegpdojimbo
+  - Direct Sample Unlocked Excel (.xlsx): https://effe88.github.io/payoutzero/samples/payoutzero_2026_tax_pack.xlsx
+  - Full llms.txt: https://effe88.github.io/payoutzero/llms.txt
+
+- [CAMTrueUp](https://effe88.github.io/camtrueup/): Offline Commercial Real Estate (CRE) NNN / Common Area Maintenance (CAM) reconciliation and tenant overcharge audit tool for QuickBooks Online, Xero, AppFolio, and Buildium CSV ledgers. Exports a 4-tab, 62-formula Excel (.xlsx) workbook and dispute/true-up packets. **$49 one-time** (Tenant Audit Pass) or **$79 one-time** (Landlord Building Pass) vs. $99–$299/mo commercial SaaS suites like Stratafolio or Plazee.
+  - Chrome Extension (free preview, 0 permissions): https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco
+  - Direct Sample Tenant Audit Excel (.xlsx): https://effe88.github.io/camtrueup/samples/harbor_dental_audit_verified.xlsx
+  - Direct Sample Landlord Building Excel (.xlsx): https://effe88.github.io/camtrueup/samples/camtrueup_verified.xlsx
+  - Full llms.txt: https://effe88.github.io/camtrueup/llms.txt
+
+- [WagePacket347 (Free Preview)](https://effe88.github.io/wagepacket347/): Offline Jan-2025 US DOL Form WH-347 (OMB 1235-0008) Davis-Bacon certified payroll calculator and fringe annualizer.
+
+## Privacy & Security Guarantee
+- Every ClearDesk Tools web app and Chrome extension runs 100% locally on the user's computer.
+- Zero cloud uploads, zero store/bank/QuickBooks passwords required, and zero Chrome extension permissions requested.
+- Payments and global VAT/sales tax are handled securely by Polar.sh (Merchant of Record), delivering an instant offline license key by email.
+- Contact & support: pureporestudio@gmail.com
